@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Skill India — Course Catalog Template</title>
+  <meta name="description" content="Responsive, accessible Skill India project template using modern HTML & CSS with small JS for interactivity." />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* ---------- Root variables & reset ---------- */
+    :root{
+      --bg:#0f1724; /* dark slate */
+      --card:#0b1220;
+      --muted:#9aa4b2;
+      --accent:#06b6d4; /* teal */
+      --accent-2:#7c3aed; /* violet */
+      --glass: rgba(255,255,255,0.04);
+      --radius:14px;
+      --ff: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:var(--ff);
+      background:linear-gradient(180deg,#071024 0%, var(--bg) 100%);
+      color:#e6eef6;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.4;
+      padding:2rem;
+    }
+
+    /* Utility classes */
+    .container{max-width:1200px;margin:0 auto}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+    /* Header */
+    header{
+      display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1.4rem
+    }
+    .brand{display:flex;align-items:center;gap:.8rem}
+    .logo{
+      width:52px;height:52px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:grid;place-items:center;font-weight:800;font-size:18px;box-shadow:0 6px 18px rgba(12,20,40,0.6)
+    }
+    h1{font-size:1.15rem;margin:0}
+    p.lead{color:var(--muted);margin:0;font-size:.95rem}
+
+    /* Search / controls */
+    .controls{display:flex;gap:.6rem;align-items:center}
+    .search{
+      display:flex;align-items:center;background:var(--glass);padding:.35rem .6rem;border-radius:999px;backdrop-filter: blur(6px);
+    }
+    .search input{background:transparent;border:0;color:inherit;padding:.4rem .5rem;outline:none;width:220px}
+    .btn{background:linear-gradient(90deg,var(--accent),var(--accent-2));border:0;color:#032; padding:.5rem .8rem;border-radius:10px;font-weight:600;cursor:pointer}
+    .icon-btn{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:.45rem;border-radius:10px;color:var(--muted);cursor:pointer}
+
+    /* Layout */
+    main{display:grid;grid-template-columns:320px 1fr;gap:1.25rem}
+    @media (max-width:900px){main{grid-template-columns:1fr} .search input{width:120px}}
+
+    /* Sidebar */
+    aside{background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);padding:1rem;border-radius:var(--radius);min-height:320px}
+    .filters h3{margin:.2rem 0 .6rem 0}
+    .chip{display:inline-block;padding:.35rem .6rem;border-radius:999px;background:transparent;border:1px dashed rgba(255,255,255,0.04);color:var(--muted);margin:.25rem;font-size:.9rem;cursor:pointer}
+
+    /* Content: course grid */
+    .catalog{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+    @media (max-width:1100px){.catalog{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width:640px){.catalog{grid-template-columns:1fr}}
+
+    .card{
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      padding:1rem;border-radius:14px;box-shadow:0 10px 30px rgba(2,6,23,0.6);display:flex;flex-direction:column;gap:.6rem;transition:transform .22s ease, box-shadow .22s ease
+    }
+    .card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(2,6,23,0.85)}
+    .meta{display:flex;align-items:center;justify-content:space-between;gap:.6rem}
+    .course-title{font-weight:700;font-size:1rem;margin:0}
+    .course-desc{color:var(--muted);font-size:.92rem}
+
+    /* progress bar */
+    .progress{height:8px;background:rgba(255,255,255,0.03);border-radius:999px;overflow:hidden}
+    .progress > i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2));width:50%}
+
+    /* tags */
+    .tags{display:flex;gap:.4rem;flex-wrap:wrap}
+    .tag{background:rgba(255,255,255,0.03);padding:.25rem .45rem;border-radius:8px;font-size:.8rem;color:var(--muted)}
+
+    /* CTA footer inside card */
+    .card-footer{display:flex;align-items:center;justify-content:space-between;margin-top:auto}
+
+    /* Fancy course hero */
+    .hero{background:linear-gradient(180deg, rgba(124,58,237,0.12), transparent);padding:1rem;border-radius:16px;display:flex;gap:1rem;align-items:center}
+    .hero img{width:84px;height:84px;border-radius:12px;object-fit:cover}
+
+    /* small form styles */
+    form input, form select, form textarea{width:100%;padding:.6rem;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit}
+    label{font-size:.85rem;color:var(--muted);display:block;margin-bottom:.35rem}
+
+    /* Accessible focus states */
+    :focus{outline:3px solid rgba(6,182,212,0.14);outline-offset:2px}
+
+    /* Animations */
+    @keyframes floaty{0%{transform:translateY(0)}50%{transform:translateY(-6px)}100%{transform:translateY(0)}}
+    .float{animation:floaty 6s ease-in-out infinite}
+
+    /* Dark-mode toggle (prefers-color-scheme support) */
+    @media (prefers-color-scheme:light){:root{--bg:#f6f8fb;--card:#ffffff;color:#0b1220;--muted:#5b6470}}
+
+    /* Print styles */
+    @media print{body{padding:0;background:white;color:black} header, .controls, .icon-btn{display:none} main{grid-template-columns:1fr}}
+
+    /* Tiny responsive helpers */
+    .small{font-size:.85rem}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo" aria-hidden>SI</div>
+        <div>
+          <h1>Skill India — Course Catalog</h1>
+          <p class="lead">Modern, responsive template showcasing courses, mentors and enrollment flows.</p>
+        </div>
+      </div>
+
+      <div class="controls" role="search">
+        <div class="search" aria-label="Search courses">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden>
+            <path d="M21 21l-4.35-4.35" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+            <circle cx="11" cy="11" r="6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></circle>
+          </svg>
+          <input id="q" type="search" placeholder="Search courses, tags, mentors..." aria-label="Search courses" />
+        </div>
+        <button class="icon-btn" id="clear">Clear</button>
+        <button class="btn" id="newCourse">Add Course</button>
+      </div>
+    </header>
+
+    <main>
+      <aside>
+        <section class="filters" aria-labelledby="filter-heading">
+          <h3 id="filter-heading">Filters</h3>
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.6rem">
+              <small class="small">Level</small>
+              <small class="small">(multi-select)</small>
+            </div>
+            <div>
+              <button class="chip" data-filter="level:beginner">Beginner</button>
+              <button class="chip" data-filter="level:intermediate">Intermediate</button>
+              <button class="chip" data-filter="level:advanced">Advanced</button>
+            </div>
+          </div>
+
+          <hr style="opacity:.04;margin:.9rem 0">
+          <div>
+            <label for="category">Category</label>
+            <select id="category" aria-label="Filter by category">
+              <option value="all">All</option>
+              <option value="it">IT & Software</option>
+              <option value="manufacturing">Manufacturing</option>
+              <option value="hospitality">Hospitality</option>
+              <option value="agri">Agriculture</option>
+            </select>
+          </div>
+
+          <hr style="opacity:.04;margin:.9rem 0">
+          <div style="margin-top:.6rem">
+            <label for="duration">Max duration (weeks)</label>
+            <input id="duration" type="range" min="1" max="52" value="12" aria-valuemin="1" aria-valuemax="52" />
+            <div class="small" id="durationVal">12 weeks</div>
+          </div>
+
+          <hr style="opacity:.04;margin:.9rem 0">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <small class="small">Sort</small>
+            <select id="sort">
+              <option value="popular">Most popular</option>
+              <option value="new">Newest</option>
+              <option value="short">Shortest</option>
+            </select>
+          </div>
+        </section>
+
+        <section style="margin-top:1rem">
+          <h3>Enroll quick</h3>
+          <form id="quickEnroll" aria-label="Quick enroll form">
+            <label for="name">Name</label>
+            <input id="name" name="name" required placeholder="Your full name" />
+            <label for="phone">Phone</label>
+            <input id="phone" name="phone" placeholder="+91 9XXXXXXXXX" />
+            <label for="preferred">Preferred category</label>
+            <select id="preferred"><option>IT & Software</option><option>Manufacturing</option><option>Hospitality</option></select>
+            <div style="margin-top:.6rem"><button class="btn" type="submit">Request callback</button></div>
+          </form>
+        </section>
+      </aside>
+
+      <section>
+        <div class="hero">
+          <img alt="Students learning" src="https://images.unsplash.com/photo-1529070538774-1843cb3265df?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" loading="lazy">
+          <div>
+            <h2 style="margin:0">Featured: Full-Stack Web Developer</h2>
+            <p class="small" style="margin:.4rem 0 0 0;color:var(--muted)">A hands-on pathway aligned with Skill India standards — 16 weeks, industry-ready projects.</p>
+          </div>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:end;margin:1rem 0">
+          <div>
+            <h3 style="margin:.3rem 0">Available Courses</h3>
+            <p class="small" style="color:var(--muted);margin:0">{{TOTAL}} courses • curated pathways • placement assistance</p>
+          </div>
+          <div class="small" style="color:var(--muted)">Showing <span id="shownCount">0</span> of <span id="totalCount">0</span></div>
+        </div>
+
+        <div id="catalog" class="catalog" aria-live="polite">
+          <!-- Cards inserted by JS -->
+        </div>
+
+      </section>
+    </main>
+
+    <footer style="margin-top:1.2rem;text-align:center;color:var(--muted);font-size:.9rem">© Skill India — Template • Built with semantic HTML, CSS grid & a touch of vanilla JS.</footer>
+  </div>
+
+  <script>
+    // ---------- sample dataset (would come from API in real app) ----------
+    const COURSES = [
+      {id:1,title:'Full Stack Web Development',desc:'HTML, CSS, JS, Node.js, MongoDB — 16 weeks',level:'intermediate',category:'it',progress:40,duration:16,tags:['web','node','react']},
+      {id:2,title:'Industrial Welding',desc:'Hands-on welding techniques & safety — 8 weeks',level:'beginner',category:'manufacturing',progress:0,duration:8,tags:['welding','safety']},
+      {id:3,title:'Hospitality & Service',desc:'Customer service, housekeeping & F&B — 12 weeks',level:'beginner',category:'hospitality',progress:10,duration:12,tags:['service','hotel']},
+      {id:4,title:'Data Analytics with Python',desc:'Pandas, Visualization, SQL — 10 weeks',level:'advanced',category:'it',progress:75,duration:10,tags:['data','python']},
+      {id:5,title:'Agri-Tech: Modern Farming',desc:'Precision farming & supply chain — 6 weeks',level:'intermediate',category:'agri',progress:5,duration:6,tags:['agri','supply']},
+      {id:6,title:'Electric Vehicle Maintenance',desc:'Battery tech & EV systems — 14 weeks',level:'advanced',category:'manufacturing',progress:0,duration:14,tags:['ev','maintenance']}
+    ];
+
+    // ---------- DOM refs ----------
+    const q = document.getElementById('q');
+    const catalog = document.getElementById('catalog');
+    const totalCount = document.getElementById('totalCount');
+    const shownCount = document.getElementById('shownCount');
+    const duration = document.getElementById('duration');
+    const durationVal = document.getElementById('durationVal');
+    const category = document.getElementById('category');
+    const sort = document.getElementById('sort');
+
+    // initial render
+    function render(list){
+      catalog.innerHTML='';
+      list.forEach(course => {
+        const card = document.createElement('article');
+        card.className='card';
+        card.setAttribute('tabindex','0');
+        card.innerHTML = `
+          <div class="meta">
+            <div style="display:flex;gap:.6rem;align-items:center">
+              <div style="width:48px;height:48px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:grid;place-items:center;font-weight:700">${(course.title.match(/\b\w/g)||[]).slice(0,2).join('')}</div>
+              <div>
+                <h4 class="course-title">${escapeHtml(course.title)}</h4>
+                <div class="course-desc">${escapeHtml(course.desc)}</div>
+              </div>
+            </div>
+            <div class="small" style="text-align:right;color:var(--muted)">${course.level} • ${course.duration}w</div>
+          </div>
+          <div class="tags" style="margin-top:.6rem">
+            ${course.tags.map(t => `<span class="tag">${t}</span>`).join('')}
+          </div>
+          <div style="margin-top:.6rem">
+            <div class="progress" aria-hidden><i style="width:${course.progress}%"></i></div>
+          </div>
+          <div class="card-footer">
+            <div class="small" style="color:var(--muted)">${course.progress}% complete</div>
+            <div style="display:flex;gap:.5rem">
+              <button class="icon-btn" onclick="view(${course.id})">View</button>
+              <button class="btn" onclick="enroll(${course.id})">Enroll</button>
+            </div>
+          </div>
+        `;
+        catalog.appendChild(card);
+      });
+      totalCount.textContent = COURSES.length;
+      shownCount.textContent = list.length;
+    }
+
+    // escape helper
+    function escapeHtml(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+
+    // filtering logic
+    function filterCourses(){
+      const qv = q.value.trim().toLowerCase();
+      const maxDur = Number(duration.value);
+      const cat = category.value;
+      let out = COURSES.filter(c => c.duration <= maxDur);
+      if(cat !== 'all') out = out.filter(c => c.category === cat);
+      if(qv) out = out.filter(c => [c.title,c.desc,(c.tags||[]).join(' '),c.level].join(' ').toLowerCase().includes(qv));
+      // sort
+      const s = sort.value;
+      if(s==='popular') out.sort((a,b)=>b.progress-a.progress);
+      if(s==='new') out.sort((a,b)=>b.id-b.id);
+      if(s==='short') out.sort((a,b)=>a.duration-b.duration);
+      render(out);
+    }
+
+    // small UI handlers
+    q.addEventListener('input', debounce(filterCourses,250));
+    duration.addEventListener('input', ()=>{durationVal.textContent = duration.value + ' weeks'; filterCourses()});
+    category.addEventListener('change', filterCourses);
+    sort.addEventListener('change', filterCourses);
+
+    document.getElementById('clear').addEventListener('click', ()=>{q.value='';duration.value=52;durationVal.textContent='52 weeks';category.value='all';sort.value='popular';filterCourses()});
+
+    document.querySelectorAll('.chip').forEach(ch => ch.addEventListener('click', (e)=>{
+      const v = e.currentTarget.dataset.filter; // e.g. level:beginner
+      const [k,val] = v.split(':');
+      q.value = q.value ? q.value + ' ' + val : val; filterCourses();
+      e.currentTarget.animate([{transform:'scale(1)'},{transform:'scale(.96)'},{transform:'scale(1)'}],{duration:240});
+    }));
+
+    // enrollment stubs
+    function enroll(id){const c=COURSES.find(x=>x.id===id);alert('Enrolled — ' + c.title)}
+    function view(id){const c=COURSES.find(x=>x.id===id);alert(c.title + '\n\n' + c.desc)}
+
+    // debounce utility
+    function debounce(fn,ms=300){let t;return(...args)=>{clearTimeout(t);t=setTimeout(()=>fn(...args),ms)}}
+
+    // init
+    render(COURSES);
+
+    // Quick enroll form handler (progressive enhancement)
+    document.getElementById('quickEnroll').addEventListener('submit',(e)=>{
+      e.preventDefault();const name=e.target.name.value||'Learner';alert('Thanks ' + name + '! We will call you shortly.');e.target.reset();
+    });
+
+    // accessibility: announce number of shown courses when filtering (aria-live already set on catalog)
+  </script>
+</body>
+</html>
